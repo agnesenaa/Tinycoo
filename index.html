@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5A0F1A">
+  <meta name="description" content="Tinyco — E-commerce kerajinan tangan aksesoris kawat bulu handmade minimalis dari Solo. Keychain, Mirror, Bros, Clawclip, Hairclip, Hairband, dan Bouquet.">
+  <title>Tinyco — Handmade Kawat Bulu Accessories</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/images/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/images/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./assets/css/style.css" rel="stylesheet">
+</head>
+<body data-root="./" data-page="home">
+
+  <div id="site-header"></div>
+
+  <!-- Hero & Store Profile -->
+  <section class="tiny-hero tiny-hero-photo">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-xl-5 text-start hero-text-panel">
+          <span class="tiny-pill-tag mb-3"><i class="bi bi-flower1"></i> Tinyco · Handmade Kawat Bulu Studio</span>
+          <h1 class="display-3 fw-bold mb-2" style="line-height:1.08;">
+            Tinyco
+          </h1>
+          <p class="fs-4 fw-semibold mb-3" style="color:var(--tiny-burgundy); font-family:var(--font-display);">
+            Little Fuzzy Treasures for Your Everyday Style.
+          </p>
+          <p class="lead mb-4" style="font-size:1.02rem; color:var(--tiny-ink);">
+            Toko kerajinan tangan aksesori berbahan kawat bulu (<em>chenille stem</em>) untuk pencinta DIY dan gaya minimalis. Dirangkai manual dengan penuh ketelitian dari Solo.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="./shop/index.html" class="btn btn-tiny-primary btn-pop px-4 py-2">
+              <i class="bi bi-bag-heart me-2"></i>Belanja di Shop
+            </a>
+            <a href="./best-seller/index.html" class="btn btn-tiny-blush btn-pop px-4 py-2">
+              <i class="bi bi-stars me-2"></i>Lihat Best Seller
+            </a>
+            <button type="button" class="btn btn-tiny-outline btn-pop px-4 py-2" data-open-custom>
+              <svg class="tiny-line-icon me-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/>
+                <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+                <path d="M5 3v4M3 5h4"/>
+              </svg>Pesan Custom
+            </button>
+          </div>
+          <div class="d-flex flex-wrap gap-3 small fw-medium" style="color:var(--tiny-burgundy);">
+            <span><i class="bi bi-check-circle-fill me-1"></i> 100% Handmade Solo</span>
+            <span><i class="bi bi-check-circle-fill me-1"></i> Harga Diskon Spesial</span>
+            <span><i class="bi bi-check-circle-fill me-1"></i> Bisa Custom Warna</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PWA Install Banner (appears automatically if browser supports install) -->
+      <div id="pwaHomeInstallBanner" class="pwa-install-banner p-3 mt-4 d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <img src="./assets/images/icon-192.png" alt="Tinyco App" width="44" height="44" class="rounded-3">
+            <div>
+              <strong class="d-block" style="color:var(--tiny-burgundy);">Pasang Aplikasi Tinyco (PWA)</strong>
+              <span class="small text-muted">Belanja lebih cepat, ringan, dan tetap bisa diakses saat offline.</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-tiny-primary btn-pop btn-sm" id="pwaHomeInstallBtn">
+            <i class="bi bi-download me-1"></i> Install Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Kategori -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="tiny-pill-tag mb-2">Katalog Kategori</span>
+          <h2 class="fw-bold mb-1">Pilih Aksesori Kawat Bulu Favoritmu</h2>
+          <p class="text-muted small mb-0">Klik kategori untuk melihat koleksi lengkap sesuai kebutuhanmu.</p>
+        </div>
+        <a href="./shop/index.html" class="btn btn-sm btn-tiny-outline btn-pop">Lihat Semua di Shop <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-3" id="homeCategoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Best Seller -->
+  <section class="py-5" style="background: rgba(242, 215, 219, 0.28); border-top: 1px solid var(--tiny-border); border-bottom: 1px solid var(--tiny-border);">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="tiny-pill-tag mb-2"><i class="bi bi-fire"></i> Paling Diminati</span>
+          <h2 class="fw-bold mb-1">Best Seller Tinyco</h2>
+          <p class="text-muted small mb-0">Klik produk untuk lihat detail, atau langsung masukkan ke keranjang belanja.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="./best-seller/index.html" class="btn btn-sm btn-tiny-blush btn-pop">Semua Best Seller</a>
+          <a href="./cart/index.html" class="btn btn-sm btn-tiny-primary btn-pop">Buka Cart</a>
+        </div>
+      </div>
+      <div class="row g-3" id="homeBestSellerGrid"></div>
+    </div>
+  </section>
+
+  <!-- Showcase Edisi Musiman: CHRISTMAS COLLECTION – COMING SOON -->
+  <section class="py-5">
+    <div class="container">
+      <div class="christmas-section">
+        <!-- Subtle Minimalist Festive Line Details -->
+        <svg class="christmas-ornament" style="top:22px; left:26px; width:28px; height:28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/>
+        </svg>
+        <svg class="christmas-ornament blush" style="top:26px; right:30px; width:24px; height:24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+        </svg>
+        <svg class="christmas-ornament blush" style="bottom:22px; left:34px; width:26px; height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 12c-2-2.5-5.5-3.5-7-1.5s.5 5 3.5 4.5c1.5-.2 2.7-1.5 3.5-3Zm0 0c2-2.5 5.5-3.5 7-1.5s-.5 5-3.5 4.5c-1.5-.2-2.7-1.5-3.5-3Zm0 0-3 7m3-7 3 7"/>
+        </svg>
+        <svg class="christmas-ornament" style="bottom:24px; right:34px; width:22px; height:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+        </svg>
+
+        <div class="text-center mx-auto mb-5 position-relative" style="max-width:660px;">
+          <span class="christmas-status-pill mb-3">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/>
+            </svg>
+            COMING SOON
+          </span>
+          <h2 class="display-6 fw-bold mb-2">CHRISTMAS EDITIONS</h2>
+          <p class="christmas-subtitle mb-0">
+            A little handmade magic for the most wonderful time of the year.
+          </p>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3 position-relative" id="christmasGalleryGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pesan Customize Banner -->
+  <section class="py-4">
+    <div class="container">
+      <div class="custom-banner">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5 text-center">
+            <img id="homeCustomOrderImg" src="./assets/images/custom-order.jpg" alt="Custom Order Fluff &amp; Tiny Co." class="img-fluid rounded-4 shadow-sm" style="max-height:260px; width:100%; object-fit:contain; object-position:center center; background:#FAF7F2; padding:0.4rem;">
+          </div>
+          <div class="col-lg-7">
+            <span class="tiny-pill-tag mb-2">
+              <img id="homeCustomOrderBadgeImg" src="./assets/images/custom-order.jpg" alt="Custom Order" width="20" height="20" style="object-fit:contain; object-position:center center; border-radius:4px;">
+              Custom Order
+            </span>
+            <h2 class="fw-bold mb-2">Ingin Warna atau Model Khusus? Pesan Customize Aja!</h2>
+            <p class="text-muted mb-3">
+              Kamu bisa request kombinasi warna kawat bulu favoritmu (seperti tema burgundy, blush pink, pastel blue), inisial keychain, hingga buket hadiah dengan kartu ucapan personal.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-tiny-primary btn-pop" data-open-custom>
+                <svg class="tiny-line-icon me-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/>
+                  <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+                  <path d="M5 3v4M3 5h4"/>
+                </svg>Pesan Custom &amp; Lihat Contoh
+              </button>
+              <a href="./product/index.html" class="btn btn-tiny-outline btn-pop">Inspirasi DIY</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Informasi Lokasi, Media Sosial & Formulir Kritik dan Saran -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="tiny-form-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <span class="tiny-pill-tag mb-3">Visit &amp; Connect</span>
+              <h3 class="fw-bold mb-3">Lokasi Studio &amp; Media Sosial</h3>
+              <p class="text-muted small mb-4">
+                Kunjungi area studio Tinyco di Solo atau ikuti update karya terbaru dan inspirasi DIY kami di Instagram.
+              </p>
+
+              <div class="d-flex align-items-start gap-3 mb-3 p-3 rounded-4" style="background:var(--tiny-cream);">
+                <i class="bi bi-geo-alt-fill fs-4" style="color:var(--tiny-burgundy);"></i>
+                <div>
+                  <h6 class="fw-bold mb-1">Alamat Studio Solo</h6>
+                  <p class="small text-muted mb-2">Jl. Sidomukti Utara 2, Solo, Jawa Tengah</p>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Sidomukti+Utara+2,+Solo" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-blue btn-pop">
+                    <i class="bi bi-map me-1"></i> Buka di Google Maps
+                  </a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 p-3 rounded-4" style="background:var(--tiny-cream);">
+                <i class="bi bi-instagram fs-4" style="color:var(--tiny-burgundy);"></i>
+                <div>
+                  <h6 class="fw-bold mb-1">Instagram Official</h6>
+                  <p class="small text-muted mb-2">@agnesenaa_ — Galeri karya, behind-the-scenes DIY &amp; info promo.</p>
+                  <a href="https://www.instagram.com/agnesenaa_/" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-blush btn-pop">
+                    <i class="bi bi-instagram me-1"></i> Kunjungi @agnesenaa_
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top small text-muted">
+              <i class="bi bi-clock me-1"></i> Buka Senin – Sabtu · 09.00 – 17.00 WIB
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="tiny-form-card h-100">
+            <span class="tiny-pill-tag mb-2">Feedback</span>
+            <h3 class="fw-bold mb-2">Criticism and Suggestions</h3>
+            <p class="text-muted small mb-4">Punya masukan, ide motif kawat bulu baru, atau pertanyaan? Kirimkan pesanmu di bawah ini.</p>
+
+            <form data-feedback-form class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Name</label>
+                <input type="text" name="name" class="form-control rounded-3" placeholder="Nama lengkap" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Email</label>
+                <input type="email" name="email" class="form-control rounded-3" placeholder="nama@email.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Subject</label>
+                <input type="text" name="subject" class="form-control rounded-3" placeholder="Topik kritik atau saran" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Message</label>
+                <textarea name="message" rows="4" class="form-control rounded-3" placeholder="Tulis pesan atau saran kamu untuk Tinyco..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-tiny-primary btn-pop px-4">
+                  <i class="bi bi-send me-2"></i>Send message
+                </button>
+              </div>
+              <div class="col-12 d-none" data-feedback-status></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/store-db.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
