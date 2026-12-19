@@ -75,6 +75,35 @@
     return root + slug + '/index.html';
   }
 
+  function toCategoryUrlParam(slug) {
+    return slug === 'keychains' ? 'keychain' : slug;
+  }
+
+  function resolveCategorySlug(param) {
+    if (!param) return 'all';
+    const normalized = String(param).trim().toLowerCase();
+    if (!normalized || normalized === 'all') return 'all';
+    const aliases = {
+      keychain: 'keychains',
+      headband: 'hairband',
+      'claw-clip': 'clawclip',
+      'claw clip': 'clawclip',
+      'hair-clip': 'hairclip',
+      'hair clip': 'hairclip',
+      'mini-mirror': 'mirror',
+      'mini mirror': 'mirror'
+    };
+    const mapped = aliases[normalized] || normalized;
+    const found = getActiveCategories().find(
+      (c) => (c.slug || '').toLowerCase() === mapped || (c.id || '').toLowerCase() === mapped
+    );
+    return found ? found.slug || found.id : 'all';
+  }
+
+  function categoryShopPath(slug) {
+    return `${pagePath('shop')}?category=${encodeURIComponent(toCategoryUrlParam(slug))}`;
+  }
+
   function formatRupiah(amount) {
     return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
   }
@@ -192,6 +221,11 @@
       { id: 'sample-page', label: 'More', slug: 'sample-page' }
     ];
 
+    const activeShopCat =
+      currentPage === 'shop'
+        ? resolveCategorySlug(new URLSearchParams(window.location.search).get('category') || new URLSearchParams(window.location.search).get('cat'))
+        : '';
+
     mount.innerHTML = `
       <nav class="navbar navbar-expand-lg tiny-navbar fixed-top" id="tinyMainNav">
         <div class="container py-1">
@@ -221,19 +255,23 @@
                 .join('')}
               <li class="nav-item dropdown">
                 <a class="nav-link tiny-nav-link dropdown-toggle ${
-                  getActiveCategories().some((c) => c.slug === currentPage) ? 'active' : ''
+                  (currentPage === 'shop' && activeShopCat && activeShopCat !== 'all') ||
+                  getActiveCategories().some((c) => c.slug === currentPage)
+                    ? 'active'
+                    : ''
                 }" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                   Kategori
                 </a>
                 <ul class="dropdown-menu border-0 shadow-lg rounded-4 p-2">
                   ${getActiveCategories()
                     .map((cat) => {
-                      const knownPages = ['keychains', 'mirror', 'bros', 'clawclip', 'hairclip', 'hairband', 'bouquet'];
-                      const href = knownPages.includes(cat.slug) ? pagePath(cat.slug) : pagePath('shop') + '?cat=' + encodeURIComponent(cat.slug);
+                      const href = categoryShopPath(cat.slug);
+                      const isCatActive =
+                        currentPage === cat.slug || (currentPage === 'shop' && activeShopCat === cat.slug);
                       return `
                     <li>
                       <a class="dropdown-item rounded-3 py-2 d-flex justify-content-between align-items-center ${
-                        currentPage === cat.slug ? 'active bg-danger-subtle text-dark fw-semibold' : ''
+                        isCatActive ? 'active bg-danger-subtle text-dark fw-semibold' : ''
                       }" href="${href}">
                         <span>${cat.name}</span>
                         <small class="text-muted ms-3">${cat.subtitle || ''}</small>
@@ -322,8 +360,7 @@
               <ul class="list-unstyled small d-flex flex-column gap-2">
                 ${getActiveCategories()
                   .map((c) => {
-                    const knownPages = ['keychains', 'mirror', 'bros', 'clawclip', 'hairclip', 'hairband', 'bouquet'];
-                    const href = knownPages.includes(c.slug) ? pagePath(c.slug) : pagePath('shop') + '?cat=' + encodeURIComponent(c.slug);
+                    const href = categoryShopPath(c.slug);
                     return `<li><a href="${href}">${c.name} <span class="opacity-50">${c.subtitle ? '(' + c.subtitle + ')' : ''}</span></a></li>`;
                   })
                   .join('')}
@@ -547,7 +584,7 @@
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Kategori Custom</label>
                   <select class="form-select rounded-3" id="customCategory">
-                    ${window.TINYCO_CATEGORIES.map((c) => `<option value="${c.name}">${c.name} (${c.subtitle})</option>`).join('')}
+                    ${getActiveCategories().map((c) => `<option value="${c.name}">${c.name} (${c.subtitle || ''})</option>`).join('')}
                   </select>
                 </div>
                 <div class="col-12">
@@ -718,7 +755,7 @@
           <div class="card-body-compact d-flex flex-column flex-grow-1 justify-content-between">
             <div>
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <a href="${pagePath(product.category)}" class="prod-cat-label fw-semibold text-uppercase" style="color:var(--tiny-burgundy);">
+                <a href="${categoryShopPath(product.category)}" class="prod-cat-label fw-semibold text-uppercase" style="color:var(--tiny-burgundy);">
                   ${catLabel}
                 </a>
               </div>
@@ -747,16 +784,18 @@
   function renderCategoriesGrid(containerId) {
     const el = document.getElementById(containerId);
     if (!el) return;
-    const knownPages = ['keychains', 'mirror', 'bros', 'clawclip', 'hairclip', 'hairband', 'bouquet'];
+    const products = getActiveProducts();
     el.innerHTML = getActiveCategories()
       .map((cat) => {
-        const href = knownPages.includes(cat.slug) ? pagePath(cat.slug) : pagePath('shop') + '?cat=' + encodeURIComponent(cat.slug);
+        const href = categoryShopPath(cat.slug);
+        const catCount = products.filter((p) => p.category === (cat.slug || cat.id)).length;
         return `
       <div class="col-6 col-sm-4 col-md-3 col-lg">
         <a href="${href}" class="category-card text-decoration-none">
           <img src="${assetPath(cat.image)}" alt="${cat.name}">
           <h6 class="mb-0">${cat.name}</h6>
           <small class="text-muted" style="font-size:0.76rem;">${cat.subtitle || ''}</small>
+          <small class="fw-semibold mt-1" style="font-size:0.72rem; color:var(--tiny-burgundy);">${catCount} produk</small>
         </a>
       </div>`;
       })
@@ -820,6 +859,281 @@
         }
         form.reset();
       });
+    });
+  }
+
+  /* ========================================================================
+     Contact Page: Kritik, Saran & Komplain Form
+     ======================================================================== */
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderContactComplaintProducts() {
+    const listEl = document.getElementById('complaintProductList');
+    if (!listEl) return;
+
+    const prevChecked = new Set(
+      Array.from(listEl.querySelectorAll('input[name="complaintProducts"]:checked')).map((el) => el.value)
+    );
+    const products = getActiveProducts();
+
+    if (!products.length) {
+      listEl.innerHTML = `<div class="small text-muted p-2">Belum ada data produk tersedia.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = products
+      .map((p) => {
+        const mainImg = getProductMainImg(p);
+        const catLabel = getCategoryLabel(p.category);
+        const pricing = getProductPricing(p);
+        const isChecked = prevChecked.has(p.id);
+        return `
+          <label class="tiny-complaint-item ${isChecked ? 'selected' : ''}">
+            <input type="checkbox" name="complaintProducts" value="${escapeHtml(p.id)}" ${isChecked ? 'checked' : ''}>
+            <img src="${assetPath(mainImg.src)}" alt="${escapeHtml(mainImg.alt || p.name)}" class="tiny-complaint-thumb" loading="lazy">
+            <div class="flex-grow-1 min-w-0">
+              <div class="fw-semibold small text-truncate" style="color:var(--tiny-ink);">${escapeHtml(p.name)}</div>
+              <div class="d-flex flex-wrap align-items-center gap-2 small text-muted" style="font-size:0.76rem;">
+                <span>${escapeHtml(catLabel)}</span>
+                <span>&bull;</span>
+                <span class="fw-semibold" style="color:var(--tiny-burgundy);">${formatRupiah(pricing.finalPrice)}</span>
+              </div>
+            </div>
+          </label>`;
+      })
+      .join('');
+
+    updateComplaintSelectedCount();
+  }
+
+  function updateComplaintSelectedCount() {
+    const listEl = document.getElementById('complaintProductList');
+    const countEl = document.getElementById('complaintSelectedCount');
+    if (!listEl || !countEl) return;
+
+    let count = 0;
+    listEl.querySelectorAll('.tiny-complaint-item').forEach((item) => {
+      const cb = item.querySelector('input[type="checkbox"]');
+      const checked = Boolean(cb && cb.checked);
+      item.classList.toggle('selected', checked);
+      if (checked) count += 1;
+    });
+    countEl.textContent = `${count} produk dipilih`;
+  }
+
+  function bindContactFeedbackForm() {
+    const form = document.getElementById('contactFeedbackForm');
+    if (!form) return;
+
+    const complaintWrap = document.getElementById('complaintFieldsWrap');
+    const complaintCatEl = document.getElementById('complaintCategory');
+    const messageEl = document.getElementById('contactMessage');
+    const errorEl = document.getElementById('contactFeedbackError');
+    const statusEl = form.querySelector('[data-contact-feedback-status]');
+    const productListEl = document.getElementById('complaintProductList');
+
+    const placeholders = {
+      'Kritik & Saran': 'Tuliskan kritik, saran, atau ide produk kawat bulu yang ingin kamu lihat di Tinyco...',
+      'Komplain Produk': 'Jelaskan detail keluhan produk yang kamu terima (misal: bagian rusak, warna salah, atau jumlah kurang)...'
+    };
+
+    const showFormError = (msg) => {
+      if (!errorEl) return;
+      errorEl.classList.remove('d-none');
+      errorEl.innerHTML = `<div class="alert alert-danger rounded-3 py-2 px-3 small mb-0"><i class="bi bi-exclamation-circle-fill me-1"></i> ${msg}</div>`;
+    };
+
+    const clearFormError = () => {
+      if (!errorEl) return;
+      errorEl.classList.add('d-none');
+      errorEl.innerHTML = '';
+    };
+
+    const getFeedbackType = () => {
+      const checked = form.querySelector('input[name="feedbackType"]:checked');
+      return checked ? checked.value : 'Kritik & Saran';
+    };
+
+    const updateFeedbackTypeUI = () => {
+      const type = getFeedbackType();
+      const isComplaint = type === 'Komplain Produk';
+
+      form.querySelectorAll('.tiny-radio-card').forEach((card) => {
+        const radio = card.querySelector('input[type="radio"]');
+        card.classList.toggle('active', Boolean(radio && radio.checked));
+      });
+
+      if (complaintWrap) complaintWrap.classList.toggle('d-none', !isComplaint);
+      if (messageEl) messageEl.placeholder = placeholders[type] || placeholders['Kritik & Saran'];
+      clearFormError();
+    };
+
+    form.querySelectorAll('input[name="feedbackType"]').forEach((radio) => {
+      radio.addEventListener('change', updateFeedbackTypeUI);
+    });
+
+    if (productListEl) {
+      productListEl.addEventListener('change', (e) => {
+        if (e.target && e.target.matches('input[name="complaintProducts"]')) {
+          updateComplaintSelectedCount();
+          clearFormError();
+        }
+      });
+    }
+
+    if (complaintCatEl) {
+      complaintCatEl.addEventListener('change', clearFormError);
+    }
+
+    updateFeedbackTypeUI();
+    renderContactComplaintProducts();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearFormError();
+      if (statusEl) {
+        statusEl.classList.add('d-none');
+        statusEl.innerHTML = '';
+      }
+
+      const fullName = form.querySelector('[name="fullName"]').value.trim();
+      const emailInput = form.querySelector('[name="email"]');
+      const email = emailInput.value.trim();
+      const whatsapp = form.querySelector('[name="whatsapp"]').value.trim();
+      const feedbackType = getFeedbackType();
+      const message = messageEl ? messageEl.value.trim() : '';
+
+      if (!fullName) {
+        showFormError('Nama Lengkap wajib diisi.');
+        form.querySelector('[name="fullName"]').focus();
+        return;
+      }
+      if (!email || !emailInput.checkValidity()) {
+        showFormError('Mohon masukkan alamat Email yang valid.');
+        emailInput.focus();
+        return;
+      }
+      if (!whatsapp) {
+        showFormError('Nomor WhatsApp wajib diisi.');
+        form.querySelector('[name="whatsapp"]').focus();
+        return;
+      }
+
+      let selectedProducts = [];
+      let complaintCategory = '';
+      let orderDate = '';
+      let orderNote = '';
+
+      if (feedbackType === 'Komplain Produk') {
+        const checkedIds = Array.from(
+          form.querySelectorAll('input[name="complaintProducts"]:checked')
+        ).map((el) => el.value);
+
+        selectedProducts = getActiveProducts().filter((p) => checkedIds.includes(p.id));
+        if (selectedProducts.length === 0) {
+          showFormError('Untuk Komplain Produk, silakan pilih minimal 1 produk yang dikeluhkan.');
+          return;
+        }
+
+        complaintCategory = complaintCatEl ? complaintCatEl.value.trim() : '';
+        if (!complaintCategory) {
+          showFormError('Untuk Komplain Produk, silakan pilih Kategori Komplain terlebih dahulu.');
+          if (complaintCatEl) complaintCatEl.focus();
+          return;
+        }
+
+        const orderDateEl = document.getElementById('complaintOrderDate');
+        const orderNoteEl = document.getElementById('complaintOrderNote');
+        orderDate = orderDateEl ? orderDateEl.value.trim() : '';
+        orderNote = orderNoteEl ? orderNoteEl.value.trim() : '';
+      }
+
+      if (!message) {
+        showFormError('Pesan wajib diisi sebelum dikirim.');
+        if (messageEl) messageEl.focus();
+        return;
+      }
+
+      let waMsg = '';
+      if (feedbackType === 'Komplain Produk') {
+        const prodLines = selectedProducts
+          .map((p, idx) => {
+            const cat = getCategoryLabel(p.category);
+            const price = formatRupiah(getProductPricing(p).finalPrice);
+            return `${idx + 1}. ${p.name} (${cat} - ${price})`;
+          })
+          .join('\n');
+
+        waMsg =
+          `Halo Tinyco! Saya ingin mengajukan *Komplain Produk*:\n\n` +
+          `• Nama Lengkap: ${fullName}\n` +
+          `• Email: ${email}\n` +
+          `• Nomor WhatsApp: ${whatsapp}\n` +
+          `• Jenis Masukan: ${feedbackType}\n` +
+          `• Kategori Komplain: ${complaintCategory}\n` +
+          `• Tanggal Order: ${orderDate || '-'}\n` +
+          `• Keterangan Order: ${orderNote || '-'}\n\n` +
+          `Produk yang Dikeluhkan (${selectedProducts.length} produk):\n` +
+          `${prodLines}\n\n` +
+          `Pesan:\n${message}`;
+      } else {
+        waMsg =
+          `Halo Tinyco! Saya ingin mengirim *Kritik & Saran*:\n\n` +
+          `• Nama Lengkap: ${fullName}\n` +
+          `• Email: ${email}\n` +
+          `• Nomor WhatsApp: ${whatsapp}\n` +
+          `• Jenis Masukan: ${feedbackType}\n\n` +
+          `Pesan:\n${message}`;
+      }
+
+      try {
+        const list = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
+        list.push({
+          name: fullName,
+          email,
+          whatsapp,
+          feedbackType,
+          complaintCategory,
+          orderDate,
+          orderNote,
+          products: selectedProducts.map((p) => ({ id: p.id, name: p.name })),
+          message,
+          date: new Date().toISOString()
+        });
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list));
+      } catch (err) {
+        // ignore storage quota errors
+      }
+
+      openWhatsApp(waMsg);
+
+      if (statusEl) {
+        statusEl.classList.remove('d-none');
+        statusEl.innerHTML = `
+          <div class="alert alert-success rounded-4 border-0 shadow-sm mt-2 mb-0">
+            <div class="fw-bold"><i class="bi bi-check-circle-fill me-1"></i> Terima kasih, ${escapeHtml(fullName)}!</div>
+            <div class="small mt-1">Pesan <strong>${escapeHtml(feedbackType)}</strong> telah disiapkan dan diarahkan ke WhatsApp Tinyco.</div>
+            <button type="button" class="btn btn-sm btn-success rounded-pill mt-2" id="resendContactWaBtn">
+              <i class="bi bi-whatsapp me-1"></i> Buka WhatsApp Lagi
+            </button>
+          </div>
+        `;
+        const resendBtn = statusEl.querySelector('#resendContactWaBtn');
+        if (resendBtn) {
+          resendBtn.addEventListener('click', () => openWhatsApp(waMsg));
+        }
+      }
+
+      form.reset();
+      updateFeedbackTypeUI();
+      updateComplaintSelectedCount();
     });
   }
 
@@ -1009,7 +1323,8 @@
     const sortSelect = document.getElementById('shopSortSelect');
     if (!grid || !filterWrap) return;
 
-    let activeCat = new URLSearchParams(window.location.search).get('cat') || 'all';
+    const urlParams = new URLSearchParams(window.location.search);
+    let activeCat = resolveCategorySlug(urlParams.get('category') || urlParams.get('cat'));
 
     function renderFilterPills() {
       const pills = [{ id: 'all', slug: 'all', name: 'Semua Produk' }, ...getActiveCategories()];
@@ -1040,6 +1355,10 @@
         list = [...list].sort((a, b) => getProductPricing(a).finalPrice - getProductPricing(b).finalPrice);
       } else if (sort === 'price-desc') {
         list = [...list].sort((a, b) => getProductPricing(b).finalPrice - getProductPricing(a).finalPrice);
+      } else if (sort === 'name-asc') {
+        list = [...list].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id'));
+      } else if (sort === 'name-desc') {
+        list = [...list].sort((a, b) => (b.name || '').localeCompare(a.name || '', 'id'));
       } else if (sort === 'bestseller') {
         list = [...list].sort((a, b) => Number(b.isBestSeller) - Number(a.isBestSeller));
       }
@@ -1055,6 +1374,19 @@
         activeCat = btn.dataset.filterCat;
         filterWrap.querySelectorAll('.filter-pill').forEach((el) => el.classList.remove('active'));
         btn.classList.add('active');
+        try {
+          const nextUrl = new URL(window.location.href);
+          if (activeCat === 'all') {
+            nextUrl.searchParams.delete('category');
+            nextUrl.searchParams.delete('cat');
+          } else {
+            nextUrl.searchParams.delete('cat');
+            nextUrl.searchParams.set('category', toCategoryUrlParam(activeCat));
+          }
+          window.history.replaceState({}, '', nextUrl.toString());
+        } catch (err) {
+          // ignore history restrictions
+        }
         applyFilter();
       });
 
@@ -1236,6 +1568,9 @@
     // Shop Page
     initShopPage();
 
+    // Contact Page Complaint Product List
+    renderContactComplaintProducts();
+
     // Category Pages
     const catGrid = document.getElementById('categoryProductsGrid');
     if (catGrid && document.body.dataset.category) {
@@ -1256,6 +1591,7 @@
     applySiteMediaSlots();
     bindGlobalClicks();
     bindFeedbackForms();
+    bindContactFeedbackForm();
     registerPWA();
 
     if (window.TinycoDB) {

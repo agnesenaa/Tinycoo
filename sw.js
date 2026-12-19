@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tinyco-pwa-v25';
+const CACHE_NAME = 'tinyco-pwa-v28';
 
 const PRECACHE_URLS = [
   './',
@@ -56,7 +56,47 @@ const PRECACHE_URLS = [
   './assets/images/foto-xmas-tree.jpg',
   './assets/images/foto-xmas-hairband.jpg',
   './assets/images/foto-xmas-hairclip.jpg',
-  './assets/images/custom-sample.svg'
+  './assets/images/custom-sample.svg',
+  './assets/images/products/blue-butterfly-claw-clip.jpg',
+  './assets/images/products/pink-butterfly-claw-clip.jpg',
+  './assets/images/products/sunflower-claw-clip.jpg',
+  './assets/images/products/ribbon-bow-claw-clip.jpg',
+  './assets/images/products/blue-hydrangea-claw-clip.jpg',
+  './assets/images/products/white-lily-claw-clip.jpg',
+  './assets/images/products/cherry-blossom-claw-clip.jpg',
+  './assets/images/products/burgundy-tulip-claw-clip.jpg',
+  './assets/images/products/mint-daisy-claw-clip.jpg',
+  './assets/images/products/peach-butterfly-and-flowers-claw-clip.jpg',
+  './assets/images/products/daisy-flower-hair-clip.jpg',
+  './assets/images/products/blue-butterfly-hair-clip.jpg',
+  './assets/images/products/pink-ribbon-bow-hair-clip.jpg',
+  './assets/images/products/pink-rose-hair-clip.jpg',
+  './assets/images/products/sunflower-hair-clip.jpg',
+  './assets/images/products/cherry-blossom-hair-clip.jpg',
+  './assets/images/products/lavender-hair-clip.jpg',
+  './assets/images/products/heart-hair-clip.jpg',
+  './assets/images/products/little-bee-hair-clip.jpg',
+  './assets/images/products/pink-tulip-hair-clip.jpg',
+  './assets/images/products/bunny-ears-headband.jpg',
+  './assets/images/products/daisy-garden-headband.jpg',
+  './assets/images/products/butterfly-dream-headband.jpg',
+  './assets/images/products/princess-bow-headband.jpg',
+  './assets/images/products/sunflower-headband.jpg',
+  './assets/images/products/cherry-blossom-headband.jpg',
+  './assets/images/products/lavender-dream-headband.jpg',
+  './assets/images/products/sweetheart-headband.jpg',
+  './assets/images/products/rose-garden-headband.jpg',
+  './assets/images/products/blue-hydrangea-headband.jpg',
+  './assets/images/products/pink-daisy-mirror.jpg',
+  './assets/images/products/blue-butterfly-mirror.jpg',
+  './assets/images/products/princess-bow-mirror.jpg',
+  './assets/images/products/pink-rose-mirror.jpg',
+  './assets/images/products/sunflower-mirror.jpg',
+  './assets/images/products/cherry-blossom-mirror.jpg',
+  './assets/images/products/lavender-mirror.jpg',
+  './assets/images/products/sweetheart-mirror.jpg',
+  './assets/images/products/pink-tulip-mirror.jpg',
+  './assets/images/products/blue-hydrangea-mirror.jpg'
 ];
 
 self.addEventListener('install', (event) => {

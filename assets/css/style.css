@@ -712,6 +712,111 @@ a:hover {
   box-shadow: 0 0 0 0.22rem rgba(216, 140, 154, 0.35);
 }
 
+/* Contact Feedback & Complaint Form */
+.tiny-radio-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.78rem 0.9rem;
+  border: 1.5px solid var(--tiny-border);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  height: 100%;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tiny-radio-card:hover {
+  border-color: var(--tiny-blush);
+  background: var(--tiny-cream);
+}
+
+.tiny-radio-card.active {
+  border-color: var(--tiny-burgundy);
+  background: rgba(242, 215, 219, 0.38);
+  box-shadow: 0 6px 16px rgba(90, 15, 26, 0.1);
+}
+
+.tiny-radio-input {
+  accent-color: var(--tiny-burgundy);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tiny-radio-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--tiny-cream);
+  color: var(--tiny-burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.tiny-radio-card.active .tiny-radio-icon {
+  background: var(--tiny-burgundy);
+  color: #fff;
+}
+
+.tiny-complaint-box {
+  background: var(--tiny-cream);
+  border: 1px solid var(--tiny-border);
+}
+
+.tiny-complaint-list {
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.2rem;
+}
+
+.tiny-complaint-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: #fff;
+  border: 1.5px solid var(--tiny-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tiny-complaint-item:hover {
+  border-color: var(--tiny-blush);
+}
+
+.tiny-complaint-item.selected {
+  border-color: var(--tiny-burgundy);
+  background: rgba(242, 215, 219, 0.3);
+}
+
+.tiny-complaint-item input[type="checkbox"] {
+  accent-color: var(--tiny-burgundy);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tiny-complaint-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center center;
+  background: #FAF7F2;
+  border: 1px solid var(--tiny-border);
+  flex-shrink: 0;
+}
+
 /* Cart Floating Badge */
 .cart-badge-pill {
   background-color: var(--tiny-burgundy);

@@ -322,7 +322,7 @@
     {
       id: 'br-ribbon-maroon',
       sku: 'BR-001',
-      name: 'Maroon Bow Hijab Bros',
+      name: 'Lilac-Mint Butterfly Hijab Bros',
       category: 'bros',
       originalPrice: 24000,
       discountPercent: 33,
@@ -334,14 +334,14 @@
       published: true,
       isBestSeller: true,
       isFeatured: false,
-      shortDesc: 'Bros pita burgundy kawat bulu beraksen mutiara di bagian tengah.',
-      details: 'Ringan sehingga tidak menarik kain hijab, dilengkapi peniti pengaman tajam.',
-      images: [makeImg('assets/images/foto-bros.jpg', 'Maroon Bow Hijab Bros', true)]
+      shortDesc: 'Bros kupu-kupu kawat bulu warna lilac dan mint.',
+      details: 'Bros kupu-kupu kawat bulu warna lilac dan mint yang ringan sehingga tidak menarik kain hijab, dilengkapi peniti pengaman tajam.',
+      images: [makeImg('assets/images/foto-bros.jpg', 'Lilac-Mint Butterfly Hijab Bros', true)]
     },
     {
       id: 'cc-daisy-jumbo',
       sku: 'CC-001',
-      name: 'Fluffy Daisy Clawclip',
+      name: 'Blue Butterfly Clawclip',
       category: 'clawclip',
       originalPrice: 48000,
       discountPercent: 29,
@@ -353,14 +353,14 @@
       published: true,
       isBestSeller: true,
       isFeatured: false,
-      shortDesc: 'Jedai rambut besar 11 cm dengan dua bunga daisy kawat bulu pastel.',
-      details: 'Cengkeraman jedai kuat untuk rambut tebal maupun tipis, berpadu ornamen bunga handmade.',
-      images: [makeImg('assets/images/foto-clawclip.jpg', 'Fluffy Daisy Clawclip', true)]
+      shortDesc: 'Clawclip kupu-kupu kawat bulu warna biru.',
+      details: 'Clawclip kupu-kupu kawat bulu warna biru dengan cengkeraman jedai kuat untuk rambut tebal maupun tipis, berpadu ornamen handmade.',
+      images: [makeImg('assets/images/products/blue-butterfly-claw-clip.jpg', 'Blue Butterfly Clawclip', true)]
     },
     {
       id: 'hc-twin-tulip',
       sku: 'HC-001',
-      name: 'Twin Tulip Snap Hairclip',
+      name: 'Pink & Yellow Flower Snap Hairclip',
       category: 'hairclip',
       originalPrice: 22000,
       discountPercent: 32,
@@ -372,9 +372,9 @@
       published: true,
       isBestSeller: true,
       isFeatured: false,
-      shortDesc: 'Sepasang jepitan rambut mini motif tulip blush & burgundy.',
-      details: 'Isi 2 pcs jepitan anti-slip yang lembut di rambut anak-anak maupun dewasa.',
-      images: [makeImg('assets/images/foto-hairclip.jpg', 'Twin Tulip Snap Hairclip', true)]
+      shortDesc: 'Jepit rambut bunga kawat bulu warna pink dan kuning.',
+      details: 'Jepit rambut bunga kawat bulu warna pink dan kuning anti-slip yang lembut di rambut anak-anak maupun dewasa.',
+      images: [makeImg('assets/images/foto-hairclip.jpg', 'Pink & Yellow Flower Snap Hairclip', true)]
     },
     {
       id: 'hb-garden-pastel',
@@ -398,7 +398,7 @@
     {
       id: 'bq-mini-tulip',
       sku: 'BQ-001',
-      name: 'Everlasting Mini Tulip Bouquet',
+      name: 'Mixed Daisy Bouquet',
       category: 'bouquet',
       originalPrice: 95000,
       discountPercent: 24,
@@ -410,10 +410,29 @@
       published: true,
       isBestSeller: true,
       isFeatured: true,
-      shortDesc: 'Buket 5 tangkai tulip kawat bulu plus baby’s breath dengan wrapping minimalis.',
-      details: 'Tahan selamanya tanpa layu! Sudah termasuk kartu ucapan gratis.',
-      images: [makeImg('assets/images/foto-bouquet.jpg', 'Everlasting Mini Tulip Bouquet', true)]
-    }
+      shortDesc: 'Buket bunga daisy kawat bulu warna-warni.',
+      details: 'Buket bunga daisy kawat bulu warna-warni yang tahan selamanya tanpa layu! Sudah termasuk kartu ucapan gratis.',
+      images: [makeImg('assets/images/foto-bouquet.jpg', 'Mixed Daisy Bouquet', true)]
+    },
+    ...(global.TINYCO_NEW_CATALOG_PRODUCTS || []).map((p) => ({
+      id: p.id,
+      sku: p.sku,
+      name: p.name,
+      category: p.category,
+      originalPrice: p.originalPrice,
+      discountPercent: p.discountPercent || 0,
+      discountActive: Boolean(p.discountActive),
+      discountStart: p.discountStart || '',
+      discountEnd: p.discountEnd || '',
+      stock: p.stock ?? 5,
+      status: p.status || 'Active',
+      published: p.published !== false,
+      isBestSeller: Boolean(p.isBestSeller),
+      isFeatured: Boolean(p.isFeatured),
+      shortDesc: p.shortDesc || '',
+      details: p.details || '',
+      images: [makeImg(p.image, p.name, true)]
+    }))
   ];
 
   const DEFAULT_CHRISTMAS = [
@@ -736,6 +755,68 @@
         }
       }
       await txPut(db, 'meta', { key: 'seeded_v11', value: true });
+    }
+    const seededV12 = await txGet(db, 'meta', 'seeded_v12');
+    if (!seededV12) {
+      // Sync corrected names & descriptions for the 4 mismatched products while keeping price, SKU, stock, and image src intact.
+      const renamedIds = new Set(['br-ribbon-maroon', 'cc-daisy-jumbo', 'hc-twin-tulip', 'bq-mini-tulip']);
+      const storedProducts = await txGetAll(db, 'products');
+      for (const stored of storedProducts) {
+        if (!renamedIds.has(stored.id)) continue;
+        const def = DEFAULT_PRODUCTS.find((p) => p.id === stored.id);
+        if (!def) continue;
+        stored.name = def.name;
+        stored.shortDesc = def.shortDesc;
+        stored.details = def.details;
+        if (Array.isArray(stored.images) && stored.images.length) {
+          stored.images = stored.images.map((img, idx) =>
+            idx === 0 ? { ...img, alt: def.name } : img
+          );
+        }
+        await txPut(db, 'products', stored);
+      }
+      await txPut(db, 'meta', { key: 'seeded_v12', value: true });
+    }
+    const seededV13 = await txGet(db, 'meta', 'seeded_v13');
+    if (!seededV13) {
+      // Insert the 39 new catalog products into existing IndexedDB stores without duplicating or modifying existing items.
+      const storedProducts = await txGetAll(db, 'products');
+      const existingIds = new Set(storedProducts.map((p) => p.id));
+      for (const def of DEFAULT_PRODUCTS) {
+        if (!existingIds.has(def.id)) {
+          await txPut(db, 'products', def);
+        }
+      }
+      await txPut(db, 'meta', { key: 'seeded_v13', value: true });
+    }
+    const seededV14 = await txGet(db, 'meta', 'seeded_v14');
+    if (!seededV14) {
+      // Ensure Blue Butterfly Clawclip (cc-daisy-jumbo) uses the new photo without duplicating,
+      // remove any cc-blue-butterfly duplicate if previously inserted, and sync the 39 new products.
+      await txDelete(db, 'products', 'cc-blue-butterfly');
+      const storedProducts = await txGetAll(db, 'products');
+      const byId = new Map(storedProducts.map((p) => [p.id, p]));
+
+      const existingBlue = byId.get('cc-daisy-jumbo');
+      if (existingBlue) {
+        const newImg = makeImg('assets/images/products/blue-butterfly-claw-clip.jpg', existingBlue.name || 'Blue Butterfly Clawclip', true);
+        const restImgs = Array.isArray(existingBlue.images)
+          ? existingBlue.images.slice(1).map((im) => ({ ...im, isMain: false }))
+          : [];
+        existingBlue.images = [newImg, ...restImgs];
+        await txPut(db, 'products', existingBlue);
+      }
+
+      for (const def of DEFAULT_PRODUCTS) {
+        const cur = byId.get(def.id);
+        if (!cur) {
+          await txPut(db, 'products', def);
+        } else if (def.category === 'clawclip' && def.id !== 'cc-daisy-jumbo' && cur.sku !== def.sku) {
+          cur.sku = def.sku;
+          await txPut(db, 'products', cur);
+        }
+      }
+      await txPut(db, 'meta', { key: 'seeded_v14', value: true });
     }
     return db;
   }
