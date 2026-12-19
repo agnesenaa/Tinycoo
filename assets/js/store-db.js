@@ -818,6 +818,18 @@
       }
       await txPut(db, 'meta', { key: 'seeded_v14', value: true });
     }
+    const seededV15 = await txGet(db, 'meta', 'seeded_v15');
+    if (!seededV15) {
+      // Insert the 18 Bouquet & Bros catalog products into existing IndexedDB stores without duplicating or modifying existing items.
+      const storedProducts = await txGetAll(db, 'products');
+      const existingIds = new Set(storedProducts.map((p) => p.id));
+      for (const def of DEFAULT_PRODUCTS) {
+        if (!existingIds.has(def.id)) {
+          await txPut(db, 'products', def);
+        }
+      }
+      await txPut(db, 'meta', { key: 'seeded_v15', value: true });
+    }
     return db;
   }
 

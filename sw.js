@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tinyco-pwa-v28';
+const CACHE_NAME = 'tinyco-pwa-v29';
 
 const PRECACHE_URLS = [
   './',
@@ -96,7 +96,25 @@ const PRECACHE_URLS = [
   './assets/images/products/lavender-mirror.jpg',
   './assets/images/products/sweetheart-mirror.jpg',
   './assets/images/products/pink-tulip-mirror.jpg',
-  './assets/images/products/blue-hydrangea-mirror.jpg'
+  './assets/images/products/blue-hydrangea-mirror.jpg',
+  './assets/images/products/pink-tulip-bouquet.jpg',
+  './assets/images/products/red-rose-bouquet.jpg',
+  './assets/images/products/pastel-daisy-bouquet.jpg',
+  './assets/images/products/purple-lavender-bouquet.jpg',
+  './assets/images/products/pink-cherry-blossom-bouquet.jpg',
+  './assets/images/products/sunflower-bouquet.jpg',
+  './assets/images/products/white-lily-bouquet.jpg',
+  './assets/images/products/blue-hydrangea-bouquet.jpg',
+  './assets/images/products/peach-and-cream-rose-bouquet.jpg',
+  './assets/images/products/daisy-flower-hijab-bros.jpg',
+  './assets/images/products/burgundy-rose-hijab-bros.jpg',
+  './assets/images/products/pink-tulip-hijab-bros.jpg',
+  './assets/images/products/sunflower-hijab-bros.jpg',
+  './assets/images/products/pink-bow-hijab-bros.jpg',
+  './assets/images/products/little-bee-hijab-bros.jpg',
+  './assets/images/products/blue-dragonfly-hijab-bros.jpg',
+  './assets/images/products/sweetheart-hijab-bros.jpg',
+  './assets/images/products/cherry-blossom-hijab-bros.jpg'
 ];
 
 self.addEventListener('install', (event) => {
