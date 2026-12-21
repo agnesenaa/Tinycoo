@@ -282,44 +282,6 @@
 
     // Other Tinyco Categories
     {
-      id: 'mr-daisy-frame',
-      sku: 'MR-001',
-      name: 'Pastel Daisy Pocket Mirror',
-      category: 'mirror',
-      originalPrice: 55000,
-      discountPercent: 29,
-      discountActive: true,
-      discountStart: '',
-      discountEnd: '',
-      stock: 9,
-      status: 'Active',
-      published: true,
-      isBestSeller: true,
-      isFeatured: true,
-      shortDesc: 'Cermin saku bulat berbingkai bunga aster kawat bulu pastel & mutiara.',
-      details: 'Diameter 7.5 cm, praktis masuk pouch makeup. Bingkai dirangkai rapi dengan kawat bulu sehingga terasa empuk di tangan.',
-      images: [makeImg('assets/images/foto-mirror.jpg', 'Pastel Daisy Pocket Mirror', true)]
-    },
-    {
-      id: 'mr-tulip-oval',
-      sku: 'MR-002',
-      name: 'Burgundy Tulip Desk Mirror',
-      category: 'mirror',
-      originalPrice: 85000,
-      discountPercent: 24,
-      discountActive: true,
-      discountStart: '',
-      discountEnd: '',
-      stock: 6,
-      status: 'Active',
-      published: true,
-      isBestSeller: false,
-      isFeatured: false,
-      shortDesc: 'Cermin meja estetik dengan dekorasi tulip burgundy dan pita blush.',
-      details: 'Cocok sebagai cermin rias meja belajar atau kamar bergaya minimalis pastel.',
-      images: [makeImg('assets/images/foto-mirror.jpg', 'Burgundy Tulip Desk Mirror', true)]
-    },
-    {
       id: 'br-ribbon-maroon',
       sku: 'BR-001',
       name: 'Lilac-Mint Butterfly Hijab Bros',
@@ -829,6 +791,13 @@
         }
       }
       await txPut(db, 'meta', { key: 'seeded_v15', value: true });
+    }
+    const seededV16 = await txGet(db, 'meta', 'seeded_v16');
+    if (!seededV16) {
+      // Remove deprecated placeholder mirrors ("Pastel Daisy Pocket Mirror" & "Burgundy Tulip Desk Mirror")
+      await txDelete(db, 'products', 'mr-daisy-frame');
+      await txDelete(db, 'products', 'mr-tulip-oval');
+      await txPut(db, 'meta', { key: 'seeded_v16', value: true });
     }
     return db;
   }

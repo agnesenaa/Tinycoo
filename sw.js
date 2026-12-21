@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tinyco-pwa-v29';
+const CACHE_NAME = 'tinyco-pwa-v32';
 
 const PRECACHE_URLS = [
   './',

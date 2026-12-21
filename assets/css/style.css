@@ -430,12 +430,105 @@ a:hover {
   padding: 4rem 0;
 }
 
+.tiny-hero.tiny-hero-video {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: clamp(580px, 88vh, 880px);
+  padding: 4.5rem 0;
+  background: #24070C url('../images/hero-bg.jpg') center center / cover no-repeat;
+}
+
+.tiny-hero-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.16);
+  transform-origin: center center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tiny-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(32, 7, 12, 0.78) 0%, rgba(32, 7, 12, 0.56) 44%, rgba(32, 7, 12, 0.22) 78%, rgba(32, 7, 12, 0.14) 100%),
+    linear-gradient(180deg, rgba(32, 7, 12, 0.12) 0%, rgba(32, 7, 12, 0.08) 55%, rgba(32, 7, 12, 0.52) 100%);
+}
+
+.tiny-hero-video .hero-text-panel {
+  text-shadow: 0 2px 14px rgba(18, 3, 6, 0.45);
+}
+
+.tiny-hero-video .hero-text-panel h1 {
+  color: #FFFFFF;
+}
+
+.tiny-hero-video .hero-text-panel p.fs-4 {
+  color: var(--tiny-blush-soft) !important;
+}
+
+.tiny-hero-video .hero-text-panel p.lead {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.tiny-hero-video .hero-text-panel .small.fw-medium {
+  color: var(--tiny-blush-soft) !important;
+}
+
+.tiny-hero-video .hero-text-panel .btn-tiny-outline {
+  color: #FFFFFF;
+  border-color: rgba(242, 215, 219, 0.85);
+  background-color: rgba(61, 9, 16, 0.28);
+}
+
+.tiny-hero-video .hero-text-panel .btn-tiny-outline:hover {
+  background-color: var(--tiny-burgundy);
+  border-color: var(--tiny-burgundy);
+  color: #FFFFFF;
+}
+
 @media (max-width: 991.98px) {
   .tiny-hero.tiny-hero-photo {
     background: linear-gradient(180deg, rgba(253, 247, 248, 0.88) 0%, rgba(253, 247, 248, 0.72) 55%, rgba(253, 247, 248, 0.25) 100%),
                 url('../images/hero-bg.jpg') 82% center / cover no-repeat;
     min-height: auto;
     padding: 3rem 0 3.5rem;
+  }
+
+  .tiny-hero.tiny-hero-video {
+    background: #24070C url('../images/hero-bg.jpg') center center / cover no-repeat;
+    min-height: clamp(460px, 64vh, 560px);
+    padding: 3rem 0;
+  }
+
+  .tiny-hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(32, 7, 12, 0.56) 0%, rgba(32, 7, 12, 0.64) 60%, rgba(32, 7, 12, 0.76) 100%);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tiny-hero.tiny-hero-video {
+    min-height: clamp(380px, 56vh, 480px);
+    padding: 2rem 0;
+  }
+  .tiny-hero-video .hero-text-panel h1 {
+    font-size: 2.35rem;
+  }
+  .tiny-hero-video .hero-text-panel p.fs-4 {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.6rem !important;
+  }
+  .tiny-hero-video .hero-text-panel p.lead {
+    font-size: 0.94rem !important;
+    margin-bottom: 1rem !important;
   }
 }
 
@@ -815,6 +908,85 @@ a:hover {
   background: #FAF7F2;
   border: 1px solid var(--tiny-border);
   flex-shrink: 0;
+}
+
+/* Shop Pagination */
+.tiny-pagination-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.tiny-pagination {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #fff;
+  border: 1px solid var(--tiny-border);
+  border-radius: 999px;
+  padding: 0.45rem 0.65rem;
+  box-shadow: var(--tiny-shadow);
+}
+
+.tiny-page-numbers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.tiny-page-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tiny-ink);
+  min-width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  padding: 0 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.tiny-page-btn:hover:not(:disabled) {
+  background: var(--tiny-blush-soft);
+  color: var(--tiny-burgundy);
+}
+
+.tiny-page-btn.active {
+  background: var(--tiny-burgundy);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(90, 15, 26, 0.24);
+}
+
+.tiny-page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@media (max-width: 575.98px) {
+  .tiny-pagination {
+    border-radius: 20px;
+    padding: 0.5rem;
+    width: 100%;
+    max-width: 100%;
+  }
+  .tiny-page-nav span {
+    display: none;
+  }
+  .tiny-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.55rem;
+    font-size: 0.84rem;
+  }
 }
 
 /* Cart Floating Badge */

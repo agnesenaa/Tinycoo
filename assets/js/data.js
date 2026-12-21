@@ -8,8 +8,12 @@ window.TINYCO_CONFIG = {
   tagline: 'Handmade Kawat Bulu Accessories',
   // Nomor WhatsApp resmi Tinyco (format 628xxx tanpa + atau spasi)
   whatsappNumber: '6285877851090',
+  whatsappDisplay: '+62 858-7785-1090 (0858-7785-1090)',
+  whatsappUrl: 'https://wa.me/6285877851090',
   instagramHandle: '@agnesenaa_',
   instagramUrl: 'https://www.instagram.com/agnesenaa_/',
+  tiktokHandle: '@xhzena4851',
+  tiktokUrl: 'https://www.tiktok.com/@xhzena4851?is_from_webapp=1&sender_device=pc',
   address: 'Jl. Sidomukti Utara 2, Solo, Jawa Tengah',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jl.+Sidomukti+Utara+2,+Solo'
 };
@@ -110,32 +114,6 @@ window.TINYCO_PRODUCTS = [
     image: 'assets/images/keychains/06-burgundy-daisy.webp',
     shortDesc: 'Bag charm bunga aster biru denim & cream yang ringan dan menggemaskan.',
     details: 'Paduan warna dusty rose #D88C9A dan blush #F2D7DB yang manis untuk melengkapi tampilan totebag harianmu.'
-  },
-
-  // MIRROR
-  {
-    id: 'mr-daisy-frame',
-    name: 'Pastel Daisy Pocket Mirror',
-    category: 'mirror',
-    categoryLabel: 'Mirror',
-    originalPrice: 55000,
-    price: 39000,
-    isBestSeller: true,
-    image: 'assets/images/foto-mirror.jpg',
-    shortDesc: 'Cermin saku bulat berbingkai bunga aster kawat bulu pastel & mutiara.',
-    details: 'Diameter 7.5 cm, praktis masuk pouch makeup. Bingkai dirangkai rapi dengan kawat bulu sehingga terasa empuk di tangan.'
-  },
-  {
-    id: 'mr-tulip-oval',
-    name: 'Burgundy Tulip Desk Mirror',
-    category: 'mirror',
-    categoryLabel: 'Mirror',
-    originalPrice: 85000,
-    price: 65000,
-    isBestSeller: false,
-    image: 'assets/images/foto-mirror.jpg',
-    shortDesc: 'Cermin meja estetik dengan dekorasi tulip burgundy dan pita blush.',
-    details: 'Cocok sebagai cermin rias meja belajar atau kamar bergaya minimalis pastel. Bisa request kombinasi warna.'
   },
 
   // BROS

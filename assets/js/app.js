@@ -381,8 +381,18 @@
                   </a>
                 </li>
                 <li>
+                  <a href="${cfg.tiktokUrl || 'https://www.tiktok.com/@xhzena4851?is_from_webapp=1&sender_device=pc'}" target="_blank" rel="noopener">
+                    <i class="bi bi-tiktok text-warning me-2"></i>TikTok: ${cfg.tiktokHandle || '@xhzena4851'}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/${cfg.whatsappNumber}" target="_blank" rel="noopener">
+                    <i class="bi bi-whatsapp text-warning me-2"></i>WhatsApp: +62 858-7785-1090
+                  </a>
+                </li>
+                <li>
                   <a href="#" data-open-custom>
-                    <i class="bi bi-whatsapp text-warning me-2"></i>Pesan Custom via WhatsApp
+                    <i class="bi bi-brush text-warning me-2"></i>Pesan Custom via WhatsApp
                   </a>
                 </li>
               </ul>
@@ -784,18 +794,15 @@
   function renderCategoriesGrid(containerId) {
     const el = document.getElementById(containerId);
     if (!el) return;
-    const products = getActiveProducts();
     el.innerHTML = getActiveCategories()
       .map((cat) => {
         const href = categoryShopPath(cat.slug);
-        const catCount = products.filter((p) => p.category === (cat.slug || cat.id)).length;
         return `
       <div class="col-6 col-sm-4 col-md-3 col-lg">
         <a href="${href}" class="category-card text-decoration-none">
           <img src="${assetPath(cat.image)}" alt="${cat.name}">
           <h6 class="mb-0">${cat.name}</h6>
           <small class="text-muted" style="font-size:0.76rem;">${cat.subtitle || ''}</small>
-          <small class="fw-semibold mt-1" style="font-size:0.72rem; color:var(--tiny-burgundy);">${catCount} produk</small>
         </a>
       </div>`;
       })
@@ -1314,26 +1321,78 @@
   }
 
   /* ========================================================================
-     Shop Filter Logic
+     Shop Filter & Pagination Logic
      ======================================================================== */
+  const SHOP_PAGE_SIZE = 12;
+  const shopState = {
+    activeCat: 'all',
+    currentPage: 1,
+    initializedUrl: false
+  };
+
   function initShopPage() {
     const grid = document.getElementById('shopProductsGrid');
     const filterWrap = document.getElementById('shopCategoryFilters');
+    const paginationEl = document.getElementById('shopPagination');
     const searchInput = document.getElementById('shopSearchInput');
     const sortSelect = document.getElementById('shopSortSelect');
     if (!grid || !filterWrap) return;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    let activeCat = resolveCategorySlug(urlParams.get('category') || urlParams.get('cat'));
+    if (!shopState.initializedUrl) {
+      const urlParams = new URLSearchParams(window.location.search);
+      shopState.activeCat = resolveCategorySlug(urlParams.get('category') || urlParams.get('cat'));
+      shopState.currentPage = 1;
+      shopState.initializedUrl = true;
+    }
 
     function renderFilterPills() {
       const pills = [{ id: 'all', slug: 'all', name: 'Semua Produk' }, ...getActiveCategories()];
       filterWrap.innerHTML = pills
         .map((p) => {
           const slug = p.slug || p.id;
-          return `<button type="button" class="filter-pill ${activeCat === slug ? 'active' : ''}" data-filter-cat="${slug}">${p.name}</button>`;
+          return `<button type="button" class="filter-pill ${shopState.activeCat === slug ? 'active' : ''}" data-filter-cat="${slug}">${p.name}</button>`;
         })
         .join('');
+    }
+
+    function renderPagination(totalItems, totalPages) {
+      if (!paginationEl) return;
+      if (totalItems <= SHOP_PAGE_SIZE || totalPages <= 1) {
+        paginationEl.classList.add('d-none');
+        paginationEl.innerHTML = '';
+        return;
+      }
+
+      const cur = shopState.currentPage;
+      const pageButtons = [];
+      for (let i = 1; i <= totalPages; i += 1) {
+        pageButtons.push(
+          `<button type="button" class="tiny-page-btn ${i === cur ? 'active' : ''}" data-shop-page="${i}" aria-label="Halaman ${i}" ${
+            i === cur ? 'aria-current="page"' : ''
+          }>${i}</button>`
+        );
+      }
+
+      paginationEl.classList.remove('d-none');
+      paginationEl.innerHTML = `
+        <div class="tiny-pagination">
+          <button type="button" class="tiny-page-btn tiny-page-nav" data-shop-page="${cur - 1}" ${cur <= 1 ? 'disabled' : ''}>
+            <i class="bi bi-chevron-left"></i><span>Previous</span>
+          </button>
+          <div class="tiny-page-numbers">${pageButtons.join('')}</div>
+          <button type="button" class="tiny-page-btn tiny-page-nav" data-shop-page="${cur + 1}" ${cur >= totalPages ? 'disabled' : ''}>
+            <span>Next</span><i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function scrollToShopGrid() {
+      const nav = document.getElementById('tinyMainNav');
+      const offset = (nav ? nav.offsetHeight : 72) + 16;
+      const targetEl = filterWrap || grid;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
 
     function applyFilter() {
@@ -1341,7 +1400,7 @@
       const sort = sortSelect ? sortSelect.value : 'featured';
 
       let list = getActiveProducts().filter((p) => {
-        const matchCat = activeCat === 'all' || p.category === activeCat;
+        const matchCat = shopState.activeCat === 'all' || p.category === shopState.activeCat;
         const catName = getCategoryLabel(p.category).toLowerCase();
         const matchQ =
           !query ||
@@ -1363,7 +1422,15 @@
         list = [...list].sort((a, b) => Number(b.isBestSeller) - Number(a.isBestSeller));
       }
 
-      renderProductsInto('shopProductsGrid', list);
+      const totalPages = Math.max(1, Math.ceil(list.length / SHOP_PAGE_SIZE));
+      if (shopState.currentPage > totalPages) shopState.currentPage = 1;
+      if (shopState.currentPage < 1) shopState.currentPage = 1;
+
+      const startIdx = (shopState.currentPage - 1) * SHOP_PAGE_SIZE;
+      const pageItems = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+
+      renderProductsInto('shopProductsGrid', pageItems);
+      renderPagination(list.length, totalPages);
     }
 
     if (!filterWrap.dataset.bound) {
@@ -1371,17 +1438,18 @@
       filterWrap.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-filter-cat]');
         if (!btn) return;
-        activeCat = btn.dataset.filterCat;
+        shopState.activeCat = btn.dataset.filterCat;
+        shopState.currentPage = 1;
         filterWrap.querySelectorAll('.filter-pill').forEach((el) => el.classList.remove('active'));
         btn.classList.add('active');
         try {
           const nextUrl = new URL(window.location.href);
-          if (activeCat === 'all') {
+          if (shopState.activeCat === 'all') {
             nextUrl.searchParams.delete('category');
             nextUrl.searchParams.delete('cat');
           } else {
             nextUrl.searchParams.delete('cat');
-            nextUrl.searchParams.set('category', toCategoryUrlParam(activeCat));
+            nextUrl.searchParams.set('category', toCategoryUrlParam(shopState.activeCat));
           }
           window.history.replaceState({}, '', nextUrl.toString());
         } catch (err) {
@@ -1390,8 +1458,29 @@
         applyFilter();
       });
 
-      if (searchInput) searchInput.addEventListener('input', applyFilter);
-      if (sortSelect) sortSelect.addEventListener('change', applyFilter);
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          shopState.currentPage = 1;
+          applyFilter();
+        });
+      }
+      if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+          shopState.currentPage = 1;
+          applyFilter();
+        });
+      }
+      if (paginationEl) {
+        paginationEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-shop-page]');
+          if (!btn || btn.disabled) return;
+          const nextPage = parseInt(btn.dataset.shopPage, 10);
+          if (!Number.isFinite(nextPage) || nextPage === shopState.currentPage) return;
+          shopState.currentPage = nextPage;
+          applyFilter();
+          scrollToShopGrid();
+        });
+      }
     }
 
     renderFilterPills();

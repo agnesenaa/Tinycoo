@@ -23,8 +23,12 @@
   <div id="site-header"></div>
 
   <!-- Hero & Store Profile -->
-  <section class="tiny-hero tiny-hero-photo">
-    <div class="container">
+  <section class="tiny-hero tiny-hero-photo tiny-hero-video">
+    <video class="tiny-hero-video-bg" autoplay muted loop playsinline preload="metadata" poster="./assets/images/hero-bg.jpg" aria-hidden="true">
+      <source src="./assets/video/hero-tinyco.mp4" type="video/mp4">
+    </video>
+    <div class="tiny-hero-overlay" aria-hidden="true"></div>
+    <div class="container position-relative" style="z-index: 2;">
       <div class="row align-items-center">
         <div class="col-lg-6 col-xl-5 text-start hero-text-panel">
           <span class="tiny-pill-tag mb-3"><i class="bi bi-flower1"></i> Tinyco · Handmade Kawat Bulu Studio</span>
@@ -179,79 +183,74 @@
     </div>
   </section>
 
-  <!-- Informasi Lokasi, Media Sosial & Formulir Kritik dan Saran -->
+  <!-- Informasi Lokasi & Media Sosial (Visit & Connect) -->
   <section class="py-5">
     <div class="container">
-      <div class="row g-4 align-items-stretch">
-        <div class="col-lg-5">
-          <div class="tiny-form-card h-100 d-flex flex-column justify-content-between">
-            <div>
-              <span class="tiny-pill-tag mb-3">Visit &amp; Connect</span>
-              <h3 class="fw-bold mb-3">Lokasi Studio &amp; Media Sosial</h3>
-              <p class="text-muted small mb-4">
-                Kunjungi area studio Tinyco di Solo atau ikuti update karya terbaru dan inspirasi DIY kami di Instagram.
-              </p>
+      <div class="tiny-form-card">
+        <div class="text-center mx-auto mb-4" style="max-width:620px;">
+          <span class="tiny-pill-tag mb-2">Visit &amp; Connect</span>
+          <h3 class="fw-bold mb-2">Lokasi Studio &amp; Media Sosial</h3>
+          <p class="text-muted small mb-0">
+            Kunjungi area studio Tinyco di Solo, ikuti update karya terbaru kami di Instagram &amp; TikTok, atau langsung hubungi WhatsApp toko untuk bertanya.
+          </p>
+        </div>
 
-              <div class="d-flex align-items-start gap-3 mb-3 p-3 rounded-4" style="background:var(--tiny-cream);">
-                <i class="bi bi-geo-alt-fill fs-4" style="color:var(--tiny-burgundy);"></i>
-                <div>
-                  <h6 class="fw-bold mb-1">Alamat Studio Solo</h6>
-                  <p class="small text-muted mb-2">Jl. Sidomukti Utara 2, Solo, Jawa Tengah</p>
-                  <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Sidomukti+Utara+2,+Solo" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-blue btn-pop">
-                    <i class="bi bi-map me-1"></i> Buka di Google Maps
-                  </a>
-                </div>
-              </div>
-
-              <div class="d-flex align-items-start gap-3 p-3 rounded-4" style="background:var(--tiny-cream);">
-                <i class="bi bi-instagram fs-4" style="color:var(--tiny-burgundy);"></i>
-                <div>
-                  <h6 class="fw-bold mb-1">Instagram Official</h6>
-                  <p class="small text-muted mb-2">@agnesenaa_ — Galeri karya, behind-the-scenes DIY &amp; info promo.</p>
-                  <a href="https://www.instagram.com/agnesenaa_/" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-blush btn-pop">
-                    <i class="bi bi-instagram me-1"></i> Kunjungi @agnesenaa_
-                  </a>
-                </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="d-flex align-items-start gap-3 p-3 rounded-4 h-100" style="background:var(--tiny-cream);">
+              <i class="bi bi-geo-alt-fill fs-4" style="color:var(--tiny-burgundy);"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Alamat Studio Solo</h6>
+                <p class="small text-muted mb-2">Jl. Sidomukti Utara 2, Solo, Jawa Tengah</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Sidomukti+Utara+2,+Solo" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-blue btn-pop">
+                  <i class="bi bi-map me-1"></i> Buka di Google Maps
+                </a>
               </div>
             </div>
+          </div>
 
-            <div class="mt-4 pt-3 border-top small text-muted">
-              <i class="bi bi-clock me-1"></i> Buka Senin – Sabtu · 09.00 – 17.00 WIB
+          <div class="col-md-6">
+            <div class="d-flex align-items-start gap-3 p-3 rounded-4 h-100" style="background:var(--tiny-cream);">
+              <i class="bi bi-instagram fs-4" style="color:var(--tiny-burgundy);"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Instagram Official</h6>
+                <p class="small text-muted mb-2">@agnesenaa_ — Galeri karya, behind-the-scenes DIY &amp; info promo.</p>
+                <a href="https://www.instagram.com/agnesenaa_/" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-blush btn-pop">
+                  <i class="bi bi-instagram me-1"></i> Kunjungi @agnesenaa_
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="d-flex align-items-start gap-3 p-3 rounded-4 h-100" style="background:var(--tiny-cream);">
+              <i class="bi bi-tiktok fs-4" style="color:var(--tiny-burgundy);"></i>
+              <div>
+                <h6 class="fw-bold mb-1">TikTok Official</h6>
+                <p class="small text-muted mb-2">@xhzena4851 — Video tutorial singkat, unboxing &amp; inspirasi kawat bulu.</p>
+                <a href="https://www.tiktok.com/@xhzena4851?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-blush btn-pop">
+                  <i class="bi bi-tiktok me-1"></i> Kunjungi TikTok Tinyco
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="d-flex align-items-start gap-3 p-3 rounded-4 h-100" style="background:var(--tiny-cream);">
+              <i class="bi bi-whatsapp fs-4" style="color:var(--tiny-burgundy);"></i>
+              <div>
+                <h6 class="fw-bold mb-1">WhatsApp Toko</h6>
+                <p class="small text-muted mb-2">+62 858-7785-1090 — Tanya stok, rekomendasi kado, atau info pengiriman.</p>
+                <a href="https://wa.me/6285877851090" target="_blank" rel="noopener" class="btn btn-sm btn-tiny-primary btn-pop">
+                  <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="col-lg-7">
-          <div class="tiny-form-card h-100">
-            <span class="tiny-pill-tag mb-2">Feedback</span>
-            <h3 class="fw-bold mb-2">Criticism and Suggestions</h3>
-            <p class="text-muted small mb-4">Punya masukan, ide motif kawat bulu baru, atau pertanyaan? Kirimkan pesanmu di bawah ini.</p>
-
-            <form data-feedback-form class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Name</label>
-                <input type="text" name="name" class="form-control rounded-3" placeholder="Nama lengkap" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Email</label>
-                <input type="email" name="email" class="form-control rounded-3" placeholder="nama@email.com" required>
-              </div>
-              <div class="col-12">
-                <label class="form-label small fw-semibold">Subject</label>
-                <input type="text" name="subject" class="form-control rounded-3" placeholder="Topik kritik atau saran" required>
-              </div>
-              <div class="col-12">
-                <label class="form-label small fw-semibold">Message</label>
-                <textarea name="message" rows="4" class="form-control rounded-3" placeholder="Tulis pesan atau saran kamu untuk Tinyco..." required></textarea>
-              </div>
-              <div class="col-12">
-                <button type="submit" class="btn btn-tiny-primary btn-pop px-4">
-                  <i class="bi bi-send me-2"></i>Send message
-                </button>
-              </div>
-              <div class="col-12 d-none" data-feedback-status></div>
-            </form>
-          </div>
+        <div class="mt-4 pt-3 border-top text-center small text-muted">
+          <i class="bi bi-clock me-1"></i> Buka Senin – Sabtu · 09.00 – 17.00 WIB
         </div>
       </div>
     </div>
